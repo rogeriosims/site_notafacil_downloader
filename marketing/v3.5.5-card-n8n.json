@@ -1,0 +1,18 @@
+[
+  {
+    "title": "🚀 v3.5.5: DOWNLOAD RESTAURADO E PROCURAÇÃO",
+    "message": "A versão 3.5.5 restaura o download pelo Portal Nacional (novo filtro) e traz suporte a Procuração Eletrônica. Atualize para continuar baixando.",
+    "icon": "system_update",
+    "color": "rose",
+    "btn_label": "ATUALIZAR",
+    "url": "https://notafacildownloader.contabilcert.com.br/atualizacao/"
+  },
+  {
+    "title": "💡 Queremos ouvir você",
+    "message": "Estamos redesenhando a conferência do mês. Teste a prévia interativa e ajude a definir o novo recurso!",
+    "icon": "rate_review",
+    "color": "indigo",
+    "btn_label": "TESTAR E OPINAR",
+    "url": "https://n8n.rockethub.com.br/webhook/pesquisa-fechamento"
+  }
+]

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Cadastro por Procuração Eletrônica — Nota Fácil Downloader</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --border: #e2e8f0;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
+      margin-bottom: 28px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.25);
+      border: 1px solid rgba(165, 180, 252, 0.4);
+      color: #c7d2fe;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 30px;
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-lead {
+      margin: 0;
+      font-size: 18px;
+      color: #e0e7ff;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid #818cf8;
+      padding: 14px 18px;
+      border-radius: 0 12px 12px 0;
+    }
+
+    /* Prerequisite box */
+    .prereq {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 5px solid var(--amber);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .prereq h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .prereq p {
+      margin: 0;
+      color: #78350f;
+      font-size: 14.5px;
+    }
+
+    /* Step cards */
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--indigo);
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .step-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Mockup UI */
+    .mockup {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 18px;
+      position: relative;
+    }
+    .mockup-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--subtle);
+      margin-bottom: 10px;
+    }
+
+    .tabs-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .tab-item {
+      padding: 14px 16px;
+      border-right: 1px solid var(--border);
+      background: #f8fafc;
+      opacity: 0.72;
+    }
+    .tab-item:last-child { border-right: none; }
+    .tab-item.active {
+      background: #fff;
+      opacity: 1;
+      border-bottom: 3px solid var(--indigo);
+      box-shadow: inset 0 0 0 2px rgba(79, 70, 229, 0.2);
+    }
+    .tab-name {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .tab-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--indigo);
+    }
+    .tab-item:not(.active) .tab-sub { color: var(--subtle); }
+    .tab-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .app-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .app-card + .app-card { margin-top: 12px; }
+    .app-card-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .app-card-sub {
+      font-size: 12px;
+      color: var(--subtle);
+      margin-bottom: 12px;
+    }
+
+    .fake-select {
+      border: 1.5px solid var(--indigo);
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    .fake-textarea {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-outline-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--blue);
+      color: var(--blue);
+      background: #fff;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .btn-dark-save {
+      width: 100%;
+      text-align: center;
+      background: #0f172a;
+      color: #fff;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 13px 18px;
+      border-radius: 10px;
+      margin-top: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .callout-arrow {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid var(--indigo-border);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .result-row {
+      display: grid;
+      grid-template-columns: 24px 175px 1fr 90px 110px;
+      gap: 8px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      background: #fff;
+    }
+    .fake-input {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .fake-input.blue-bg { background: #eff6ff; border-color: #93c5fd; }
+
+    .status-ok { color: var(--emerald); font-weight: 700; font-size: 11px; }
+    .status-err { color: var(--rose); font-weight: 700; font-size: 11px; }
+    .status-warn { color: var(--amber); font-weight: 700; font-size: 11px; }
+
+    /* Badges comparison */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .badge-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+    }
+    .badge-box.highlight {
+      border-color: var(--indigo-border);
+      background: var(--indigo-soft);
+    }
+    .pill-p {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 13px;
+      background: #e0e7ff;
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+    }
+    .pill-c {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 13px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .pill-l {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      font-weight: 900;
+      font-size: 13px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .tag-proc {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #6366f1;
+    }
+    .tag-cert {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #3b82f6;
+    }
+    .tag-login {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+
+    /* Common mistakes */
+    .mistakes {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      border-radius: 20px;
+      padding: 26px 28px;
+      margin-top: 28px;
+    }
+    .mistakes h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      color: #9f1239;
+    }
+    .mistake-item {
+      background: #fff;
+      border: 1px solid var(--rose-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .mistake-item:last-child { margin-bottom: 0; }
+    .mistake-item strong { color: #be123c; }
+    .mistake-item p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
+    @media (max-width: 760px) {
+      .tabs-row, .badges-grid { grid-template-columns: 1fr; }
+      .tab-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .result-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho -->
+    <header class="hero">
+      <span class="hero-badge">Guia Rápido • Nota Fácil Downloader 3.5.5+</span>
+      <h1>Cadastro de Empresas por Procuração Eletrônica</h1>
+      <p class="hero-lead">
+        Você NÃO precisa pedir o certificado nem a senha do seu cliente — use o Certificado Digital do SEU Escritório para baixar as notas dele.
+      </p>
+    </header>
+
+    <!-- Pré-requisito -->
+    <section class="prereq">
+      <h2>⚠️ Pré-requisito obrigatório antes de começar</h2>
+      <p>
+        O seu cliente precisa ter cadastrado uma <strong>Procuração Eletrônica ativa</strong> no Portal da Receita (<strong>e-CAC</strong> / Portal Nacional da NFS-e), autorizando o <strong>e-CNPJ do escritório</strong> ou o <strong>e-CPF do contador</strong> para o serviço <strong>NFS-e</strong>. Sem essa autorização prévia no portal do governo, o Nota Fácil mostrará o aviso <em>"Sem procuração"</em>.
+      </p>
+    </section>
+
+    <!-- Passo 1 -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <h2 class="step-title">Abra a tela de Empresas e clique em "Método Procuração"</h2>
+      </div>
+      <p class="step-desc">
+        No menu lateral do Nota Fácil Downloader, entre em <strong>Empresas</strong> (ou <strong>Nova Empresa</strong>). No topo da tela, existem 3 abas grandes. Clique na aba do meio: <strong>Método Procuração</strong>.
+      </p>
+
+      <div class="mockup">
+        <div class="mockup-label">Tela real do aplicativo — Escolha do método de conexão</div>
+        <div class="tabs-row">
+          <div class="tab-item">
+            <div class="tab-name">Método Certificado A1</div>
+            <div class="tab-sub">A escolha preferencial</div>
+            <div class="tab-hint">Quando você tem o arquivo do próprio cliente.</div>
+          </div>
+          <div class="tab-item active">
+            <div class="tab-name">Método Procuração</div>
+            <div class="tab-sub">Um certificado, vários clientes</div>
+            <div class="tab-hint">Mesma API do certificado, sem CAPTCHA.</div>
+          </div>
+          <div class="tab-item">
+            <div class="tab-name">Método Login Manual</div>
+            <div class="tab-sub">Opção de Contingência</div>
+            <div class="tab-hint">Quando não há certificado nem procuração.</div>
+          </div>
+        </div>
+        <span class="callout-arrow">👆 Clique aqui na aba roxa "Método Procuração"</span>
+      </div>
+    </section>
+
+    <!-- Passo 2 -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <h2 class="step-title">Selecione o Certificado Digital do SEU Escritório</h2>
+      </div>
+      <p class="step-desc">
+        No quadro <strong>1. Certificado do escritório</strong>, abra o seletor <strong>Certificado</strong> e escolha o <strong>e-CNPJ do escritório</strong> ou o <strong>e-CPF do contador</strong> instalado no Windows. Se você acabou de instalar o certificado e ele não apareceu, clique no botão de atualizar (🔄) ao lado.
+      </p>
+
+      <div class="mockup">
+        <div class="mockup-label">Quadro 1 — Seleção do certificado outorgado</div>
+        <div class="app-card">
+          <div class="app-card-title">1. Certificado do escritório</div>
+          <div class="app-card-sub">O e-CPF do contador ou o e-CNPJ do escritório que recebeu a procuração dos clientes no portal da Receita (serviço NFS-e).</div>
+          <div class="fake-select">
+            <span><strong>ESCRITORIO CONTABIL EXEMPLO LTDA · CNPJ 12.345.678/0001-90 · vence 15/11/2027</strong></span>
+            <span>▼ &nbsp; 🔄</span>
+          </div>
+        </div>
+        <span class="callout-arrow">👆 Escolha SEMPRE o certificado do escritório/contador (nunca o do cliente)</span>
+      </div>
+    </section>
+
+    <!-- Passo 3 -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-num">3</span>
+        <h2 class="step-title">Cole os CNPJs/CPFs dos clientes, verifique e salve</h2>
+      </div>
+      <p class="step-desc">
+        No quadro <strong>2. CNPJs ou CPFs dos clientes</strong>, cole os números dos clientes que deram procuração (um por linha — pode copiar uma coluna direto do Excel, com ou sem pontos e traços). Depois, siga esta ordem:
+      </p>
+      <ol style="margin: 0 0 16px; padding-left: 20px; color: var(--muted); font-size: 14.5px;">
+        <li>Clique em <strong>VERIFICAR ACESSO</strong> (o app consulta o portal do governo em ~2 segundos por cliente para confirmar a procuração e puxar a Razão Social automaticamente).</li>
+        <li>No quadro <strong>3. Resultado</strong>, confira os clientes marcados como <strong>Aceita</strong> (ou <strong>Aceita, sem notas ainda</strong>), ajuste <em>Razão social</em>, <em>Cód. ERP</em> ou <em>Marco zero</em> se precisar.</li>
+        <li>Clique no botão preto <strong>CADASTRAR SELECIONADAS</strong>.</li>
+      </ol>
+
+      <div class="mockup">
+        <div class="mockup-label">Quadros 2 e 3 — Lista de clientes e validação automática</div>
+        <div class="app-card">
+          <div class="app-card-title">2. CNPJs ou CPFs dos clientes</div>
+          <div class="app-card-sub">Um por linha, com ou sem máscara. Pode colar uma coluna do Excel.</div>
+          <div class="fake-textarea">32.439.205/0001-64<br/>68680046000132<br/>11.222.333/0001-81</div>
+          <div class="btn-row">
+            <span class="btn-outline-primary">🔍 VERIFICAR ACESSO</span>
+            <span style="font-size: 12px; color: var(--subtle);">Verificação concluída (3/3).</span>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div class="app-card-title">3. Resultado</div>
+          <div class="result-row">
+            <span>☑️</span>
+            <div>
+              <div style="font-family: monospace; font-weight: 700;">32.439.205/0001-64</div>
+              <div class="status-ok">✔ Aceita · 42 docs</div>
+            </div>
+            <div class="fake-input">CLIENTE ALPHA SERVICOS LTDA</div>
+            <div class="fake-input">1042</div>
+            <div class="fake-input blue-bg">01-12-2026</div>
+          </div>
+          <div class="result-row">
+            <span>☑️</span>
+            <div>
+              <div style="font-family: monospace; font-weight: 700;">68.680.046/0001-32</div>
+              <div class="status-ok">✔ Aceita, sem notas ainda</div>
+            </div>
+            <div class="fake-input" style="color: #94a3b8;">Razão social</div>
+            <div class="fake-input" style="color: #94a3b8;">Cód. ERP</div>
+            <div class="fake-input blue-bg">01-12-2026</div>
+          </div>
+          <div class="result-row" style="opacity: 0.72;">
+            <span>⬜</span>
+            <div>
+              <div style="font-family: monospace; font-weight: 700;">11.222.333/0001-81</div>
+              <div class="status-err">⛔ Sem procuração</div>
+            </div>
+            <div style="grid-column: span 3; font-size: 11.5px; color: var(--rose);">
+              Cliente precisa cadastrar a procuração no e-CAC para o serviço NFS-e.
+            </div>
+          </div>
+          <div class="btn-dark-save">💾 CADASTRAR SELECIONADAS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Passo 4 -->
+    <section class="step-card">
+      <div class="step-header">
+        <span class="step-num">4</span>
+        <h2 class="step-title">Identifique a etiqueta roxa "P" e baixe as notas normalmente</h2>
+      </div>
+      <p class="step-desc">
+        Depois de salvar, a empresa já entra na esteira usando o certificado do seu escritório pela API oficial (sem CAPTCHA). Você reconhece facilmente o método de acesso nas duas telas:
+      </p>
+
+      <div class="badges-grid">
+        <div class="badge-box highlight">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+            <span class="pill-p">P</span>
+            <span class="tag-proc">PROC</span>
+          </div>
+          <strong style="font-size: 14px; color: #312e81;">Procuração Eletrônica</strong>
+          <p style="margin: 4px 0 0; font-size: 12.5px; color: #3730a3;">
+            Usa o certificado do escritório. No <strong>Painel Fiscal</strong> aparece como <strong>P</strong> e na tabela de <strong>Empresas</strong> como <strong>PROC</strong>.
+          </p>
+        </div>
+
+        <div class="badge-box">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+            <span class="pill-c">C</span>
+            <span class="tag-cert">CERT</span>
+          </div>
+          <strong style="font-size: 14px;">Certificado Próprio</strong>
+          <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--muted);">
+            Usa o certificado A1 da própria empresa. Aparece como <strong>C</strong> no Painel Fiscal e <strong>CERT</strong> em Empresas.
+          </p>
+        </div>
+
+        <div class="badge-box">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+            <span class="pill-l">L</span>
+            <span class="tag-login">LOGIN</span>
+          </div>
+          <strong style="font-size: 14px;">Login e Senha</strong>
+          <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--muted);">
+            Usa usuário e senha do portal (com robô navegador). Aparece como <strong>L</strong> no Painel Fiscal e <strong>LOGIN</strong> em Empresas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Erros mais comuns -->
+    <section class="mistakes">
+      <h2>🚫 Erros mais comuns (Não faça isso!)</h2>
+
+      <div class="mistake-item">
+        <strong>1. Colocar o CNPJ do escritório na lista de clientes (ou inverter os campos)</strong>
+        <p>
+          No campo <strong>1. Certificado do escritório</strong> vai o certificado do <em>seu escritório/contador</em>. No campo <strong>2. CNPJs ou CPFs dos clientes</strong> vão apenas os CNPJs/CPFs dos <em>seus clientes</em>.
+        </p>
+      </div>
+
+      <div class="mistake-item">
+        <strong>2. Tentar cadastrar antes de o cliente liberar a procuração no e-CAC</strong>
+        <p>
+          Se aparecer <strong>Sem procuração</strong>, o Nota Fácil não consegue liberar o acesso sozinho: o cliente precisa acessar o portal da Receita (e-CAC) e outorgar a procuração para o serviço <strong>NFS-e</strong> ao CNPJ do escritório ou CPF do contador.
+        </p>
+      </div>
+
+      <div class="mistake-item">
+        <strong>3. Tentar recadastrar uma empresa que já está na lista ("Já cadastrada")</strong>
+        <p>
+          Se o cliente já estava cadastrado por Login/Senha e apareceu como <strong>Já cadastrada</strong>, não precisa apagar nada: vá em <strong>Empresas</strong>, clique em <strong>Editar</strong> na linha do cliente, abra a seção <strong>Certificado Digital</strong>, escolha o certificado do escritório em <strong>Trocar certificado</strong>, clique em <strong>VERIFICAR</strong> e salve.
+        </p>
+      </div>
+
+      <div class="mistake-item">
+        <strong>4. Trocar o certificado depois de já ter clicado em "VERIFICAR ACESSO"</strong>
+        <p>
+          Se você mudar o certificado no Passo 1 após verificar a lista, clique novamente em <strong>VERIFICAR ACESSO</strong> antes de apertar <strong>CADASTRAR SELECIONADAS</strong>.
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
